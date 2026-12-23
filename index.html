@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie House - Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🍽️ Foodie House</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#pesan">Pemesanan</a>
+        <a href="#kontak">Kontak</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Welcome to <span>Foodie House</span></h1>
+        <p>Nikmati hidangan lezat dengan rasa istimewa.</p>
+        <a</a> href="#menu" class="btn">Lihat Menu</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Hidangan restoran">
+</section>
+
+<section id="menu" class="-menu-">
+    <h2>Menu Favorit kalian
+        
+    </h2>
+    <p class="subtitle">Makanan lezat untuk menemani harimu</p>
+
+    <div class="menu-container">
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500" alt="Pasta">
+            <h3>Creamy Pasta</h3>
+            <p>Pasta dengan saus creamy yang lezat.</p>
+            <b>Rp35.000</b>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
+            <h3>Beef Burger</h3>
+            <p>Beef burger dengan sayuran segar.</p>
+            <b>Rp40.000</b>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza">
+            <h3>Cheese Pizza</h3>
+            <p>Pizza keju dengan topping pilihan.</p>
+            <b>Rp45.000</b>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" alt="Salad">
+            <h3>Fresh Salad</h3>
+            <p>Salad segar dan menyehatkan.</p>
+            <b>Rp25.000</b>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500" alt="Ramen">
+            <h3>Chicken Ramen</h3>
+            <p>Ramen hangat dengan kuah spesial.</p>
+            <b>Rp32.000</b>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500" alt="Pizza">
+            <h3>Special Pizza</h3>
+            <p>Pizza spesial dengan topping lengkap.</p>
+            <b>Rp50.000</b>
+        </div>
+
+    </div>
+</section>
+
+<section class="order" id="pesan">
+    <h2>🛒 Form Pemesanan</h2>
+    <p>Silakan isi data pemesanan di bawah ini.</p>
+
+    <form id="orderForm">
+        <label>Nama Pemesan</label>
+        <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+
+        <label>Nomor WhatsApp</label>
+        <input type="tel" id="wa" placeholder="08xxxxxxxxxx" required>
+
+        <label>Alamat Pengiriman</label>
+        <textarea id="alamat" placeholder="Masukkan alamat lengkap" required></textarea>
+
+        <label>Pilih Menu</label>
+        <select id="menuPilihan" required>
+            <option value="">-- Pilih makanan --</option>
+            <option value="Creamy Pasta">Creamy Pasta - Rp35.000</option>
+            <option value="Beef Burger">Beef Burger - Rp30.000</option>
+            <option value="Cheese Pizza">Cheese Pizza - Rp45.000</option>
+            <option value="Fresh Salad">Fresh Salad - Rp25.000</option>
+            <option value="Chicken Ramen">Chicken Ramen - Rp32.000</option>
+            <option value="Special Pizza">Special Pizza - Rp50.000</option>
+        </select>
+
+        <label>Jumlah Pesanan</label>
+        <input type="number" id="jumlah" min="1" value="1" required>
+
+        <label>Metode Pembayaran</label>
+        <select id="pembayaran" required>
+            <option value="">-- Pilih pembayaran --</option>
+            <option>Transfer Bank</option>
+            <option>COD</option>
+            <option>QRIS</option>
+        </select>
+
+        <label>Catatan Pesanan</label>
+        <textarea id="catatan" placeholder="Catatan tambahan (opsional)"></textarea>
+
+        <button type="submit">Pesan Sekarang</button>
+    </form>
+</section>
+
+<section class="contact" id="kontak">
+    <h2>Hubungi Kami</h2>
+    <p>📧 hauratuljamila@gmail.com</p>
+    📍 Glogor Carik, Denpasar Selatan, Bali
+    <p>🍽️ Foodie House !</p>
+</section>
+</footer>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nama = document.getElementById("nama").value;
+    const wa = document.getElementById("wa").value;
+    const alamat = document.getElementById("alamat").value;
+    const menu = document.getElementById("menuPilihan").value;
+    const jumlah = document.getElementById("jumlah").value;
+    const pembayaran = document.getElementById("pembayaran").value;
+    const catatan = document.getElementById("catatan").value;
+
+    const pesan = `Halo Foodie House!
+Nama: ${nama}
+WhatsApp: ${wa}
+Alamat: ${alamat}
+Menu: ${menu}
+Jumlah: ${jumlah}
+Pembayaran: ${pembayaran}
+Catatan: ${catatan}`;
+
+    alert(pesan);
+});
+</script>
+
+</body>
+</html>
